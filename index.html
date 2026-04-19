@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FolioShelf — Menu Deslizante de Livros</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos externos -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════
+       COMPONENTE: NAVIGATION BAR
+  ══════════════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+
+    <!-- Logotipo -->
+    <div class="navbar__logo">Miqueias<span>Books</span></div>
+
+    <!-- COMPONENTE: SEARCH BAR -->
+    <div class="search-bar" id="searchBar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Buscar título, autor ou gênero…"
+        autocomplete="off"
+        aria-label="Campo de busca"
+      />
+      <button class="search-bar__clear" id="searchClear" aria-label="Limpar busca">
+        ✕
+      </button>
+    </div>
+
+    <!-- COMPONENTE: MENU (dropdown) -->
+    <div class="nav-menu" id="navMenuWrap">
+      <button
+        class="nav-menu__btn"
+        id="navMenuBtn"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-controls="navMenuDropdown"
+      >
+        Explorar
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+      <ul class="nav-menu__dropdown" id="navMenuDropdown" role="menu">
+        <li class="nav-menu__item" role="menuitem">📚 Todos os livros</li>
+        <li class="nav-menu__item" role="menuitem">⭐ Mais bem avaliados</li>
+        <li class="nav-menu__item" role="menuitem">🆕 Lançamentos</li>
+        <li class="nav-menu__item" role="menuitem">🎁 Promoções</li>
+      </ul>
+    </div>
+
+    <!-- COMPONENTE: TEXT BUTTON (primário) -->
+    <button class="btn btn-primary" data-tooltip="Adicionar à sua coleção">
+      + Coleção
+    </button>
+
+  </nav>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       LAYOUT PRINCIPAL  (sidebar + conteúdo)
+  ══════════════════════════════════════════════════════ -->
+  <div class="layout">
+
+    <!-- ── SIDEBAR ─────────────────────────────────────── -->
+    <aside class="sidebar">
+
+      <!-- COMPONENTE: RADIO BUTTON — Filtro de gênero -->
+      <div class="sidebar__section">
+        <p class="sidebar__title">Gênero</p>
+        <div class="radio-group" id="genreRadioGroup"
+             role="radiogroup" aria-label="Filtrar por gênero">
+
+          <label class="radio-label">
+            <input type="radio" name="genre" value="todos" checked />
+            <span class="radio-dot"></span>
+            <span class="radio-text">Todos</span>
+            <span class="radio-badge">42</span>
+          </label>
+
+          <label class="radio-label">
+            <input type="radio" name="genre" value="ficcao" />
+            <span class="radio-dot"></span>
+            <span class="radio-text">Ficção Científica</span>
+            <span class="radio-badge">12</span>
+          </label>
+
+          <label class="radio-label">
+            <input type="radio" name="genre" value="fantasia" />
+            <span class="radio-dot"></span>
+            <span class="radio-text">Fantasia</span>
+            <span class="radio-badge">9</span>
+          </label>
+
+          <label class="radio-label">
+            <input type="radio" name="genre" value="terror" />
+            <span class="radio-dot"></span>
+            <span class="radio-text">Terror</span>
+            <span class="radio-badge">7</span>
+          </label>
+
+          <label class="radio-label">
+            <input type="radio" name="genre" value="romance" />
+            <span class="radio-dot"></span>
+            <span class="radio-text">Romance</span>
+            <span class="radio-badge">8</span>
+          </label>
+
+          <label class="radio-label">
+            <input type="radio" name="genre" value="policial" />
+            <span class="radio-dot"></span>
+            <span class="radio-text">Policial</span>
+            <span class="radio-badge">6</span>
+          </label>
+
+        </div>
+      </div><!-- /radio buttons -->
+
+      <!-- COMPONENTE: LIST BOX — Favoritos -->
+      <div class="sidebar__section">
+        <p class="sidebar__title">Seus favoritos</p>
+        <ul class="listbox" id="favoritesList"
+            role="listbox" aria-label="Lista de favoritos">
+
+          <li class="listbox__item active" role="option" data-id="1">
+            <div class="listbox__item-cover">
+              <div style="background:linear-gradient(135deg,#c94a4a,#7a2a2a);
+                          width:100%;height:100%;border-radius:2px;"></div>
+            </div>
+            <div class="listbox__item-info">
+              <div class="listbox__item-title">Duna</div>
+              <div class="listbox__item-author">Frank Herbert</div>
+            </div>
+          </li>
+
+          <li class="listbox__item" role="option" data-id="2">
+            <div class="listbox__item-cover">
+              <div style="background:linear-gradient(135deg,#4a7ac9,#1a3a7a);
+                          width:100%;height:100%;border-radius:2px;"></div>
+            </div>
+            <div class="listbox__item-info">
+              <div class="listbox__item-title">Neuromancer</div>
+              <div class="listbox__item-author">William Gibson</div>
+            </div>
+          </li>
+
+          <li class="listbox__item" role="option" data-id="3">
+            <div class="listbox__item-cover">
+              <div style="background:linear-gradient(135deg,#4ac97a,#1a7a3a);
+                          width:100%;height:100%;border-radius:2px;"></div>
+            </div>
+            <div class="listbox__item-info">
+              <div class="listbox__item-title">O Nome do Vento</div>
+              <div class="listbox__item-author">Patrick Rothfuss</div>
+            </div>
+          </li>
+
+          <li class="listbox__item" role="option" data-id="4">
+            <div class="listbox__item-cover">
+              <div style="background:linear-gradient(135deg,#c9c94a,#7a7a1a);
+                          width:100%;height:100%;border-radius:2px;"></div>
+            </div>
+            <div class="listbox__item-info">
+              <div class="listbox__item-title">It — A Coisa</div>
+              <div class="listbox__item-author">Stephen King</div>
+            </div>
+          </li>
+
+        </ul>
+      </div><!-- /list box -->
+
+      <!-- COMPONENTE: PROGRESS INDICATOR — Em leitura -->
+      <div class="sidebar__section">
+        <p class="sidebar__title">Em leitura</p>
+        <div class="progress-list" id="progressList">
+
+          <div class="progress-item">
+            <div class="progress-item__header">
+              <span>Duna</span>
+              <span class="progress-item__pct" id="pct-duna">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="fill-duna" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-item__header">
+              <span>Neuromancer</span>
+              <span class="progress-item__pct" id="pct-neuro">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill green" id="fill-neuro" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-item__header">
+              <span>It — A Coisa</span>
+              <span class="progress-item__pct" id="pct-it">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill red" id="fill-it" style="width:0%"></div>
+            </div>
+          </div>
+
+        </div><!-- /progress-list -->
+
+        <!-- COMPONENTE: TEXT BUTTON (link) + TOOLTIP -->
+        <button
+          class="btn btn-text"
+          style="margin-top:14px"
+          data-tooltip="Ver histórico completo"
+        >
+          Ver histórico →
+        </button>
+      </div><!-- /progress indicator -->
+
+    </aside><!-- /sidebar -->
+
+
+    <!-- ── CONTEÚDO PRINCIPAL ───────────────────────────── -->
+    <main class="content">
+
+      <!-- COMPONENTE: IMAGE CAROUSEL — Destaques -->
+      <section>
+        <div class="section-header">
+          <h2 class="section-title">Destaques</h2>
+          <span class="section-sub">Seleção editorial desta semana</span>
+          <div class="section-header__actions">
+            <!-- COMPONENTE: TEXT BUTTON (ghost) + TOOLTIP -->
+            <button class="btn btn-ghost" data-tooltip="Ver todos os destaques">
+              Ver todos
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel" id="mainCarousel"
+             aria-label="Carrossel de livros em destaque">
+          <div class="carousel__track-wrap">
+            <!-- Slides injetados dinamicamente via app.js -->
+            <div class="carousel__track" id="carouselTrack"></div>
+          </div>
+
+          <button class="carousel__btn carousel__prev"
+                  id="carouselPrev" aria-label="Slide anterior">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+
+          <button class="carousel__btn carousel__next"
+                  id="carouselNext" aria-label="Próximo slide">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <polyline points="9 6 15 12 9 18"/>
+            </svg>
+          </button>
+
+          <!-- Dots indicadores injetados via app.js -->
+          <div class="carousel__dots" id="carouselDots"
+               role="tablist" aria-label="Navegação de slides"></div>
+        </div>
+      </section><!-- /carousel -->
+
+
+      <!-- COMPONENTE: CARD — Grid do catálogo -->
+      <section>
+        <div class="section-header">
+          <h2 class="section-title">Catálogo</h2>
+          <span class="section-sub" id="catalogSubtitle">Todos os gêneros</span>
+          <div class="section-header__actions">
+            <!-- COMPONENTE: TEXT BUTTON (ghost) + TOOLTIP -->
+            <button class="btn btn-ghost" data-tooltip="Ordenar por avaliação">
+              ↕ Ordenar
+            </button>
+            <!-- COMPONENTE: TEXT BUTTON (primário) + TOOLTIP -->
+            <button class="btn btn-primary" data-tooltip="Adicionar novo livro">
+              + Novo
+            </button>
+          </div>
+        </div>
+
+        <!-- Cards injetados dinamicamente via app.js -->
+        <div class="cards-grid" id="cardsGrid"></div>
+      </section><!-- /cards -->
+
+    </main><!-- /content -->
+
+  </div>
+
+  <!--Carregando scripts-->
+  <script src="code.js"></script>
+
+</body>
+</html>
